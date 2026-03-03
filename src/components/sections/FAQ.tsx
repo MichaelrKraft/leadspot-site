@@ -58,23 +58,15 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="py-20 bg-black">
+    <section id="faq" className="py-20 section-light">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-[#00BEFF] font-semibold uppercase tracking-wider"
-          >
-            FAQ
-          </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold mt-4"
+            className="text-4xl md:text-5xl font-bold gradient-text mb-4"
           >
             Frequently Asked Questions
           </motion.h2>
@@ -89,15 +81,15 @@ export default function FAQ() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.05 }}
-              className="glass-card rounded-xl overflow-hidden"
+              className="card rounded-xl overflow-hidden"
             >
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
                 className="w-full px-6 py-5 flex items-center justify-between text-left"
               >
-                <span className="text-white font-medium pr-4">{faq.question}</span>
+                <span className="text-gray-900 font-medium pr-4">{faq.question}</span>
                 <svg
-                  className={`w-5 h-5 text-[#00BEFF] flex-shrink-0 transition-transform ${
+                  className={`w-5 h-5 text-[#4DA6FF] flex-shrink-0 transition-transform ${
                     openIndex === index ? 'rotate-180' : ''
                   }`}
                   fill="none"
@@ -117,7 +109,7 @@ export default function FAQ() {
                     transition={{ duration: 0.2 }}
                   >
                     <div className="px-6 pb-5">
-                      <p className="text-gray-400">{faq.answer}</p>
+                      <p className="text-gray-600">{faq.answer}</p>
                     </div>
                   </motion.div>
                 )}

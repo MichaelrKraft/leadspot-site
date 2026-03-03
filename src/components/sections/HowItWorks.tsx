@@ -7,89 +7,69 @@ const steps = [
     number: '01',
     title: 'Connect Your Phone',
     description: 'Forward your calls to Jack or get a new dedicated business number. Setup takes less than 5 minutes.',
-    icon: '🔗',
   },
   {
     number: '02',
     title: 'Train Your AI',
     description: 'Tell Jack about your services, pricing, and how you want calls handled. He learns your business fast.',
-    icon: '🧠',
   },
   {
     number: '03',
     title: 'Start Capturing Leads',
     description: 'Jack answers calls 24/7, qualifies leads, and books appointments directly into your calendar.',
-    icon: '📈',
   },
   {
     number: '04',
     title: 'Grow Your Business',
     description: 'Focus on what you do best while Jack handles the phones. Watch your bookings increase.',
-    icon: '🚀',
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-20 bg-black">
+    <section id="how-it-works" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-[#00BEFF] font-semibold uppercase tracking-wider"
-          >
-            HOW IT WORKS
-          </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold mt-4"
+            className="text-4xl md:text-5xl font-bold gradient-text mb-4"
           >
-            Get Started in Minutes
+            How It Works
           </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-xl text-gray-600"
+          >
+            Get started in minutes, not days
+          </motion.p>
         </div>
 
         {/* Steps */}
-        <div className="relative">
-          {/* Connection Line */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#00BEFF] to-[#8b5cf6] hidden md:block" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {steps.map((step, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="text-center"
+            >
+              {/* Step number */}
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#4DA6FF] to-[#7B68EE] flex items-center justify-center mx-auto mb-4">
+                <span className="text-white font-bold text-xl">{index + 1}</span>
+              </div>
 
-          <div className="space-y-12">
-            {steps.map((step, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
-                className={`flex flex-col md:flex-row items-center gap-8 ${
-                  index % 2 === 1 ? 'md:flex-row-reverse' : ''
-                }`}
-              >
-                {/* Content */}
-                <div className={`flex-1 ${index % 2 === 1 ? 'md:text-right' : ''}`}>
-                  <div className="glass-card rounded-2xl p-8">
-                    <div className="text-4xl mb-4">{step.icon}</div>
-                    <span className="text-[#00BEFF] font-bold text-sm">{step.number}</span>
-                    <h3 className="text-2xl font-bold text-white mt-2 mb-3">{step.title}</h3>
-                    <p className="text-gray-400">{step.description}</p>
-                  </div>
-                </div>
-
-                {/* Center Point */}
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#00BEFF] to-[#8b5cf6] flex items-center justify-center text-white font-bold z-10">
-                  {index + 1}
-                </div>
-
-                {/* Spacer */}
-                <div className="flex-1 hidden md:block" />
-              </motion.div>
-            ))}
-          </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">{step.title}</h3>
+              <p className="text-gray-600">{step.description}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

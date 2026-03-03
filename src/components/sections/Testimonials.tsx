@@ -43,23 +43,15 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section className="py-20 bg-black">
+    <section id="testimonials" className="py-20 section-light">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-[#00BEFF] font-semibold uppercase tracking-wider"
-          >
-            TESTIMONIALS
-          </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold mt-4"
+            className="text-4xl md:text-5xl font-bold gradient-text mb-4"
           >
             What Our Customers Say
           </motion.h2>
@@ -74,7 +66,7 @@ export default function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="glass-card rounded-2xl p-8"
+              className="card p-8"
             >
               {/* Stars */}
               <div className="flex gap-1 mb-4">
@@ -86,12 +78,12 @@ export default function Testimonials() {
               </div>
 
               {/* Quote */}
-              <p className="text-gray-300 mb-6 italic">&quot;{testimonial.quote}&quot;</p>
+              <p className="text-gray-700 mb-6 italic">&quot;{testimonial.quote}&quot;</p>
 
               {/* Author */}
               <div>
-                <p className="text-white font-semibold">{testimonial.name}</p>
-                <p className="text-gray-400 text-sm">{testimonial.title}</p>
+                <p className="text-gray-900 font-semibold">{testimonial.name}</p>
+                <p className="text-gray-500 text-sm">{testimonial.title}</p>
               </div>
             </motion.div>
           ))}

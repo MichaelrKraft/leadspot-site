@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
-  --primary: #00BEFF;
-  --primary-dark: #0099CC;
-  --secondary: #8b5cf6;
-  --accent: #10b981;
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --primary-blue: #4DA6FF;
+  --primary-purple: #9B59B6;
+  --primary-pink: #E74C8C;
+  --primary-teal: #1ABC9C;
+  --accent-orange: #F39C12;
+  --accent-cyan: #00D4FF;
+  --light-gray: #F5F7FA;
 }
 
 * {
@@ -27,36 +30,53 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Primary Button */
+/* Primary Button - Blue gradient */
 .primary-button {
-  background: linear-gradient(135deg, #00BEFF 0%, #0099CC 100%);
+  background: linear-gradient(135deg, #4DA6FF 0%, #7B68EE 100%);
   color: white;
   font-weight: 600;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(0, 190, 255, 0.3);
+  box-shadow: 0 4px 15px rgba(77, 166, 255, 0.3);
+  border-radius: 50px;
 }
 
 .primary-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 190, 255, 0.4);
+  box-shadow: 0 6px 20px rgba(77, 166, 255, 0.4);
 }
 
-/* Secondary Button */
+/* Secondary Button - Purple gradient */
 .secondary-button {
-  background: transparent;
-  border: 2px solid #00BEFF;
-  color: #00BEFF;
+  background: linear-gradient(135deg, #7B68EE 0%, #9B59B6 100%);
+  color: white;
   font-weight: 600;
   transition: all 0.3s ease;
+  border-radius: 50px;
 }
 
 .secondary-button:hover {
-  background: rgba(0, 190, 255, 0.1);
+  transform: translateY(-2px);
 }
 
-/* Gradient Text */
+/* Gradient Text - Cyan to Purple */
 .gradient-text {
-  background: linear-gradient(135deg, #00BEFF 0%, #8b5cf6 50%, #00BEFF 100%);
+  background: linear-gradient(90deg, #00D4FF 0%, #7B68EE 50%, #E74C8C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Orange/Yellow gradient text */
+.gradient-text-warm {
+  background: linear-gradient(90deg, #F39C12 0%, #E74C3C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Rainbow logo text */
+.rainbow-text {
+  background: linear-gradient(90deg, #4DA6FF 0%, #9B59B6 25%, #E74C8C 50%, #F39C12 75%, #1ABC9C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -69,7 +89,7 @@ body {
     opacity: 0.8;
   }
   50% {
-    transform: scale(1.2);
+    transform: scale(1.15);
     opacity: 0.4;
   }
   100% {
@@ -82,27 +102,60 @@ body {
   animation: pulse-ring 2s ease-in-out infinite;
 }
 
-/* Card Styles */
-.glass-card {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+/* Card Styles - Light theme */
+.card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-/* Scrollbar */
+/* Feature pill buttons */
+.feature-pill {
+  background: linear-gradient(135deg, #4DA6FF 0%, #7B68EE 100%);
+  color: white;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 50px;
+  display: inline-block;
+}
+
+.feature-pill.purple {
+  background: linear-gradient(135deg, #7B68EE 0%, #9B59B6 100%);
+}
+
+.feature-pill.pink {
+  background: linear-gradient(135deg, #E74C8C 0%, #9B59B6 100%);
+}
+
+.feature-pill.teal {
+  background: linear-gradient(135deg, #1ABC9C 0%, #00D4FF 100%);
+}
+
+/* Light gray section */
+.section-light {
+  background: var(--light-gray);
+}
+
+/* Blue hero section */
+.section-blue {
+  background: linear-gradient(180deg, #4DA6FF 0%, #5DADE2 100%);
+}
+
+/* Scrollbar - Light theme */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: #f1f1f1;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: #c1c1c1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #444;
+  background: #a1a1a1;
 }

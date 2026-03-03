@@ -67,32 +67,32 @@ export default function ContactPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen pt-20 bg-black">
+      <main className="min-h-screen pt-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           {/* Header */}
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
               Book Your <span className="gradient-text">Free Demo</span>
             </h1>
-            <p className="text-xl text-gray-400">
+            <p className="text-xl text-gray-600">
               See how Jack can transform your business. Schedule a personalized demo today.
             </p>
           </div>
 
           {/* Form */}
-          <div className="glass-card rounded-2xl p-8">
+          <div className="card rounded-2xl p-8">
             {isSubmitted ? (
               <div className="text-center py-12">
                 <div className="text-6xl mb-4">✅</div>
-                <h2 className="text-2xl font-bold text-white mb-2">
+                <h2 className="text-2xl font-bold text-gray-900 mb-2">
                   Thanks for reaching out!
                 </h2>
-                <p className="text-gray-400 mb-6">
+                <p className="text-gray-600 mb-6">
                   We&apos;ll get back to you within 24 hours to schedule your demo.
                 </p>
                 <button
                   onClick={() => setIsSubmitted(false)}
-                  className="primary-button px-6 py-3 rounded-full font-semibold"
+                  className="primary-button px-6 py-3 font-semibold"
                 >
                   Send Another Message
                 </button>
@@ -102,14 +102,14 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Name */}
                   <div>
-                    <label className="block text-white mb-2" htmlFor="name">
+                    <label className="block text-gray-900 mb-2 font-medium" htmlFor="name">
                       Full Name *
                     </label>
                     <input
                       {...register('name', { required: 'Name is required' })}
                       type="text"
                       id="name"
-                      className="w-full px-4 py-3 bg-black border border-white/20 rounded-lg text-white focus:border-[#00BEFF] focus:outline-none transition-colors"
+                      className="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 focus:border-[#4DA6FF] focus:outline-none transition-colors"
                       placeholder="John Doe"
                     />
                     {errors.name && (
@@ -119,7 +119,7 @@ export default function ContactPage() {
 
                   {/* Email */}
                   <div>
-                    <label className="block text-white mb-2" htmlFor="email">
+                    <label className="block text-gray-900 mb-2 font-medium" htmlFor="email">
                       Email Address *
                     </label>
                     <input
@@ -132,7 +132,7 @@ export default function ContactPage() {
                       })}
                       type="email"
                       id="email"
-                      className="w-full px-4 py-3 bg-black border border-white/20 rounded-lg text-white focus:border-[#00BEFF] focus:outline-none transition-colors"
+                      className="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 focus:border-[#4DA6FF] focus:outline-none transition-colors"
                       placeholder="john@example.com"
                     />
                     {errors.email && (
@@ -142,28 +142,28 @@ export default function ContactPage() {
 
                   {/* Phone */}
                   <div>
-                    <label className="block text-white mb-2" htmlFor="phone">
+                    <label className="block text-gray-900 mb-2 font-medium" htmlFor="phone">
                       Phone Number
                     </label>
                     <input
                       {...register('phone')}
                       type="tel"
                       id="phone"
-                      className="w-full px-4 py-3 bg-black border border-white/20 rounded-lg text-white focus:border-[#00BEFF] focus:outline-none transition-colors"
+                      className="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 focus:border-[#4DA6FF] focus:outline-none transition-colors"
                       placeholder="(555) 123-4567"
                     />
                   </div>
 
                   {/* Company */}
                   <div>
-                    <label className="block text-white mb-2" htmlFor="company">
+                    <label className="block text-gray-900 mb-2 font-medium" htmlFor="company">
                       Company Name
                     </label>
                     <input
                       {...register('company')}
                       type="text"
                       id="company"
-                      className="w-full px-4 py-3 bg-black border border-white/20 rounded-lg text-white focus:border-[#00BEFF] focus:outline-none transition-colors"
+                      className="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 focus:border-[#4DA6FF] focus:outline-none transition-colors"
                       placeholder="Your Company Name"
                     />
                   </div>
@@ -171,13 +171,13 @@ export default function ContactPage() {
 
                 {/* Industry */}
                 <div>
-                  <label className="block text-white mb-2" htmlFor="industry">
+                  <label className="block text-gray-900 mb-2 font-medium" htmlFor="industry">
                     Industry *
                   </label>
                   <select
                     {...register('industry', { required: 'Please select an industry' })}
                     id="industry"
-                    className="w-full px-4 py-3 bg-black border border-white/20 rounded-lg text-white focus:border-[#00BEFF] focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 focus:border-[#4DA6FF] focus:outline-none transition-colors"
                   >
                     <option value="">Select your industry</option>
                     {industries.map((industry) => (
@@ -193,22 +193,22 @@ export default function ContactPage() {
 
                 {/* Message */}
                 <div>
-                  <label className="block text-white mb-2" htmlFor="message">
+                  <label className="block text-gray-900 mb-2 font-medium" htmlFor="message">
                     Tell us about your business
                   </label>
                   <textarea
                     {...register('message')}
                     id="message"
                     rows={4}
-                    className="w-full px-4 py-3 bg-black border border-white/20 rounded-lg text-white focus:border-[#00BEFF] focus:outline-none transition-colors resize-none"
+                    className="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 focus:border-[#4DA6FF] focus:outline-none transition-colors resize-none"
                     placeholder="How many calls do you typically receive? What are your biggest challenges?"
                   />
                 </div>
 
                 {/* Error */}
                 {error && (
-                  <div className="bg-red-500/10 border border-red-500/50 rounded-lg p-4">
-                    <p className="text-red-500">{error}</p>
+                  <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+                    <p className="text-red-600">{error}</p>
                   </div>
                 )}
 
@@ -216,7 +216,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full primary-button py-4 rounded-full font-semibold text-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full primary-button py-4 font-semibold text-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? 'Sending...' : 'Book My Demo'}
                 </button>
@@ -226,11 +226,11 @@ export default function ContactPage() {
 
           {/* Additional Info */}
           <div className="mt-12 text-center">
-            <p className="text-gray-400 mb-4">Or reach out directly:</p>
+            <p className="text-gray-600 mb-4">Or reach out directly:</p>
             <div className="flex flex-wrap justify-center gap-8">
               <div>
-                <p className="text-[#00BEFF] font-semibold">Email</p>
-                <p className="text-gray-300">support@leadspot.ai</p>
+                <p className="text-[#4DA6FF] font-semibold">Email</p>
+                <p className="text-gray-700">support@leadspot.ai</p>
               </div>
             </div>
           </div>
